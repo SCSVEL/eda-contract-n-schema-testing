@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "C:/SHAN/eda-contract-n-schema-testing/.venv/Scripts/python.exe",
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["tests"],
+    "python.testing.autoTestDiscoverOnSaveEnabled": true
+}

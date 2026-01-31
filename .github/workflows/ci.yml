@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt      
+
+      - name: Run integration tests (require Docker)
+        # Integration tests are marked with `integration` and will be skipped
+        # automatically if Docker is not available. The GitHub runner provides
+        # Docker so these should run in CI.
+        run: |
+          . .venv/bin/activate
+          python -m pytest -q -m integration
+
+      - name: Run fast tests (no Docker)
+        run: |
+          . .venv/bin/activate
+          python -m pytest -q
